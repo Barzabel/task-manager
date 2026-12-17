@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Manager · Список задач в терминале</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 6vw;color:#11254c;background:#f5f8ff;font:18px/1.55 "Segoe UI",Arial,sans-serif}
+header,footer,main{max-width:1180px;margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 0}
+header{border-bottom:1px solid #c9d5ed}
+b{letter-spacing:-.03em;font-size:22px}
+b span{display:inline-block;padding:0 9px;background:#214bbe;color:white;margin-right:10px;font-family:monospace;border-radius:7px}
+a{color:#214bbe;font-weight:600;text-underline-offset:5px}
+main{display:grid;grid-template-columns:1fr 1.06fr;gap:6%;align-items:center;padding:clamp(48px,8vw,116px) 0}
+h1{font-size:clamp(44px,5.5vw,75px);line-height:1;letter-spacing:-.055em;margin:0 0 26px}
+p{max-width:43ch}
+section,article{min-width:0}
+article{background:#11254c;color:#fff;padding:26px clamp(16px,3vw,40px) 34px;border-radius:14px;box-shadow:10px 12px 0 #d2e0ff}
+small,code,pre{font:16px/1.6 Consolas,monospace}
+small{color:#c0d0fa}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0}
+em{color:#ffcf64;font-style:normal}
+form{display:flex;gap:8px;margin:24px 0 10px}
+input,button{font:inherit;border-radius:6px;padding:11px 15px}
+input{min-width:0;width:100%;border:1px solid #92a7ce}
+button{background:#214bbe;color:white;border:0;cursor:pointer;font-weight:600}
+button:hover{background:#122e87}
+:focus-visible{outline:3px solid #be5700;outline-offset:3px}
+label,footer,.hint{font-size:15px}
+label{font-weight:600;display:block;margin:30px 0 -16px}
+.hint{color:#445b80}
+footer{border-top:1px solid #c9d5ed}
+@media(max-width:860px){main{display:block}article{margin-top:38px}body{font-size:16px}header,footer{gap:10px}b{font-size:19px}small,code,pre{font-size:14px}}
+</style>
+<header><b><span>&gt;_</span>Task Manager</b><a href="https://github.com/Barzabel/task-manager">Код на GitHub ↗</a></header>
+<main>
+<section>
+<h1>Список задач в терминале</h1>
+<p>Две команды для работы со списком. <code>add</code> добавляет задачу, <code>list</code> показывает все записи. Программа на Python сохраняет их в файле JSON на вашем компьютере.</p>
+<label for="task">Попробуйте добавить задачу</label>
+<form id="demo"><input required maxlength="64" value="Сдать отчёт" id="task"><button type="submit">Добавить</button></form>
+<div class="hint">Демо работает только на этой странице до её обновления.</div>
+</section>
+<article aria-label="Пример работы в терминале">
+<small>~/task-manager</small>
+<pre><em>$</em> python src/main.py add "<span id="arg">Купить хлеб</span>"
+<span id="added">[OK] Задача добавлена: Купить хлеб</span></pre>
+<pre><em>$</em> python src/main.py list
+<span id="list" aria-live="polite">1. Купить хлеб</span></pre>
+<em>$_</em>
+</article>
+</main>
+<footer><span>Python 3.11 · Лицензия MIT</span><a href="https://github.com/Barzabel/task-manager#readme">Как установить</a><a href="https://github.com/Barzabel/task-manager/releases/tag/v0.1.0">Релиз v0.1.0</a></footer>
+<script>
+const input = document.querySelector('#task');
+const items = ['Купить хлеб'];
+document.querySelector('#demo').addEventListener('submit', event => {
+  event.preventDefault();
+  const title = input.value.trim();
+  if (!title) {input.focus();return;}
+  items.push(title);
+  document.querySelector('#arg').textContent = title;
+  document.querySelector('#added').textContent = '[OK] Задача добавлена: ' + title;
+  document.querySelector('#list').textContent = items.map((item,i) => (i+1)+'. '+item).join('\n');
+  input.value = '';
+  input.focus();
+});
+</script>
+</html>

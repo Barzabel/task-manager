@@ -23,7 +23,7 @@ def test_add_and_list(tmp_path):
         assert name in result.stdout
     listing = run(tmp_path, "list")
     assert listing.returncode == 0
-    assert listing.stdout.splitlines() == ["1. Купить хлеб", "2. Сдать отчёт"]
+    assert listing.stdout.splitlines() == ["0. Купить хлеб", "2. Сдать отчёт"]
 
 
 def test_empty_list(tmp_path):

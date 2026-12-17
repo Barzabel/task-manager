@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml)
 
-Консольный менеджер задач на Python.
+Консольный менеджер задач с хранением списка в JSON.
 
 ## Стек технологий
 

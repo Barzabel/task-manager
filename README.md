@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml)
 
-Консольный менеджер задач с хранением списка в JSON.
+Консольный менеджер задач на Python. Команда `add` сохраняет задачу в JSON, а `list` показывает список по порядку.
 
 ## Стек технологий
 

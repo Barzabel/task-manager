@@ -1,5 +1,7 @@
 # Task Manager
 
+[![CI](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml)
+
 Консольный менеджер задач на Python.
 
 ## Стек технологий

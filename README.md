@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Barzabel/task-manager/actions/workflows/ci.yml)
 
-Консольный менеджер задач на Python.
+Менеджер задач для командной строки с командами add и list.
 
 ## Стек технологий
 
